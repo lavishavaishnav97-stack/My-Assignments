@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/back.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap">
+    <style>
+        :root {
+            --bg: #f5f6fa;
+            --card: #ffffff;
+            --text: #1f2430;--muted: #6b7280;
+            --accent: #4f46e5;
+            --accent-soft: #eef0ff;
+            --border: #e5e7eb;
+            --ink: #0E1B4D;
+            --cobalt: #1E40D8;
+            --turquoise: #0E9F9A;
+            --marigold: #FFB627;
+            --ease: cubic-bezier(.2, .8, .2, 1);
+        }
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            color: var(--text);
+            background: var(--bg);
+            font-family: sans-serif;
+
+        }
+        .hero{
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(32px, 5vw, 80px);
+            min-height: min(86vh, 820px);
+            padding: clamp(32px, 6vw, 90px) clamp(20px, 6vw, 100px) clamp(48px, 7vw, 110px);
+            background: var(--marigold);
+            color: var(--ink);
+            font-family: 'Bricolage Grotesque', sans-serif;
+            border-bottom: 4px solid var(--ink);
+            overflow: hidden;
+        }
+        .hero-text{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+        .who{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 600;
+            font-size: clamp(15px, 1.4vw, 19px);
+        }
+        .who img{
+            width: clamp(48px, 5vw, 64px);
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #fff;
+            border: 3px solid var(--ink);
+        }
+        .hero h1{
+            font-size: clamp(48px, 8vw, 124px);
+            font-weight: 800;
+            line-height: .92;
+            letter-spacing: -.04em;
+        }
+        .hero h1 span{
+            display: block;
+        }
+        .lede{
+            max-width: 30em;
+            font-size: clamp(16px, 1.6vw, 22px);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        .jump{
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: var(--ink);
+            color: var(--marigold);
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            box-shadow: 5px 5px 0 var(--cobalt);
+            transition: transform .15s, box-shadow .15s;
+        }
+        .jump:hover{
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0 var(--cobalt);
+        }
+        .jump:focus-visible{
+            outline: 3px solid var(--cobalt);
+            outline-offset: 3px;
+        }
+        .stage{
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1/.95;
+        }
+        .win{
+            position: absolute;
+            overflow: hidden;
+            background: #fff;
+            border: 3px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 8px 8px 0 var(--ink);
+            transform: rotate(var(--r));
+            animation: drop .7s var(--ease) both;
+            animation-delay: var(--d);
+        }
+        .win-bar{
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: var(--ink);
+            color: #fff;
+            font-size: clamp(10px, 1vw, 13px);
+        }
+        .win-bar i{
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--marigold);
+        }
+        .win-bar i:nth-child(2){ background: var(--turquoise); }
+        .win-bar i:nth-child(3){ background: #fff; }
+        .win-bar span{ margin-left: 6px; }
+        .win img{
+            display: block;
+            width: 100%;
+            aspect-ratio: 16/10;
+            object-fit: cover;
+        }
+        .w1{ --r: -4deg; --d: .1s; left: 0; top: 5%; width: 62%; z-index: 1; }
+        .w2{ --r: 3deg; --d: .3s; right: 0; top: 0; width: 50%; z-index: 2; }
+        .w3{ --r: -1.5deg; --d: .5s; left: 22%; bottom: 0; width: 58%; z-index: 3; }
+        @keyframes drop{
+            from{
+                opacity: 0;
+                transform: translateY(-60px) rotate(calc(var(--r) * 3));
+            }
+            to{
+                opacity: 1;
+                transform: rotate(var(--r));
+            }
+        }
+        @media (max-width: 820px){
+            .hero{
+                grid-template-columns: 1fr;
+                min-height: 0;
+            }
+            .stage{
+                aspect-ratio: 1/.85;
+                margin-right: 8px;
+            }
+        }
+        @media (prefers-reduced-motion: reduce){
+            .win{ animation: none; }
+        }
+        .cards{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 80px 30px;
+            position: relative;
+            overflow: hidden;
+            /* background-image: 
+            radial-gradient(circle at 1px 1px ,rgba(30, 64, 216, 0.438) 1.5px,transparent 0); */
+            background-size: 28px 28px;
+        }
+        .card{
+            display: flex;
+            flex-direction: column;
+            width: 340px;
+            max-width: 100%;
+            border: 1px solid rgba(173, 216, 230, 0.278);
+            border-radius: 30px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 30px -18px rgba(14, 27, 77, .4);
+            transition: .4s var(--ease);
+        }
+        .card:hover{
+            transform: translateY(-8px);
+            box-shadow: 0 30px 50px -28px rgba(14, 27, 77, .5);
+        }
+        .top{
+            position: relative;
+            flex: none;
+            height: 110px;
+            background-color: var(--cobalt);
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, .3) 0 5px, transparent 6px),
+                radial-gradient(circle, rgba(255, 255, 255, .15) 0 9px, transparent 10px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            transition: background-position 1s cubic-bezier(.2, .8, .2, 1);
+        }
+        .card:hover .top{
+            background-position: 30px 30px, 45px 45px;
+        }
+        .mirrr{
+            height: 65px;
+            width: 60px;
+            background: white;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.626);
+            position: absolute;
+            left: 10%;
+            bottom: -18%;
+            border-radius: 50% 50% 5px 5px;
+            display: flex;align-items: center;justify-content: center;
+        }
+        .bottom{
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-rows: auto auto 1fr auto;
+            grid-template-areas:
+                "title num"
+                "subject num"
+                "desc desc"
+                "foot foot";
+            column-gap: 12px;
+            padding: 30px 26px 24px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+        .bottom>h2{
+            grid-area: title;
+            align-self: end;
+            color: var(--ink);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -.02em;
+            line-height: 1.15;
+        }
+        .num{
+            grid-area: num;
+            align-self: start;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: .9;
+            letter-spacing: -.04em;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--ink);
+        }
+        .subject{
+            grid-area: subject;
+            margin-top: 4px;
+            font-size: .88rem;
+            font-weight: 600;
+            color: var(--cobalt);
+        }
+        .bottom p{
+            grid-area: desc;
+            margin: 16px 0 22px;
+            font-size: .95rem;
+            line-height: 1.6;
+            color: #374151;
+        }
+        .foot{
+            grid-area: foot;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 2px dashed var(--ink);
+        }
+        .tags{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0;
+        }
+        .tags span{
+            padding: 3px 9px;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--ink);
+            font-size: .75rem;
+            font-weight: 700;
+        }
+        .btn{
+            flex: none;
+            padding: 9px 22px;
+            border-radius: 10px;
+            background: var(--ink);
+            color: var(--marigold);
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+            box-shadow: 3px 3px 0 var(--cobalt);
+            transition: transform .15s, box-shadow .15s;
+        }
+        .btn:hover{
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--cobalt);
+        }
+        .btn:focus-visible{
+            outline: 3px solid var(--cobalt);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- <a href="javascript:history.back()" class="back">&Larr; Back</a> -->
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <div class="who"><img src="assets/img/pfp.png" alt="Lavisha Vaishnav"><span>BCA 1<sup>st</sup> Year, Web Programming</span></div>
+                <h1><span>Lavisha</span><span>Vaishnav</span></h1>
+                <p class="lede">Thirteen HTML and CSS assignments. Each one is a working page you can open and click through.</p>
+                <a class="jump" href="#work">See the assignments</a>
+            </div>
+            <div class="stage" aria-hidden="true">
+                <div class="win w1"><div class="win-bar"><i></i><i></i><i></i><span>news-page.html</span></div><img src="assets/img/shots2.png" alt=""></div>
+                <div class="win w2"><div class="win-bar"><i></i><i></i><i></i><span>profile.html</span></div><img src="assets/img/shots5.png" alt=""></div>
+                <div class="win w3"><div class="win-bar"><i></i><i></i><i></i><span>login.html</span></div><img src="assets/img/shots10.png" alt=""></div>
+            </div>
+        </section>
+        <section class="cards" id="work">
+            <div class="card">
+                <div class="top">
+                    <div class="mirrr"><i class="fas fa-image fa-2x" style="color: var(--cobalt);"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">01</div>
+                    <h2>Background Image</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>Set a full-page background image using CSS, with proper size, position and repeat settings.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/Background-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--turquoise);">
+                    <div class="mirrr"><i class="fas fa-newspaper fa-2x" style="color: var(--turquoise);"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">02</div>
+                    <h2>News Page</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>A news-style web page with headlines, images and articles arranged in a clean, structured layout.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/news-page-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--marigold);">
+                    <div class="mirrr"><i class="fas fa-table-columns fa-2x"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">03</div>
+                    <h2>Flex Box</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>Demonstrates CSS Flexbox to align and distribute items in rows and columns.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/flex-box-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--ink);">
+                    <div class="mirrr"><i class="fas fa-images fa-2x"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">04</div>
+                    <h2>Dynamic Gallery</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>A responsive image gallery that adjusts its layout automatically to different screen sizes.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/dynamic-gallery-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top">
+                    <div class="mirrr"><i class="fas fa-user fa-2x" style="color: var(--cobalt);"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">05</div>
+                    <h2>Profile UI/UX</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>A profile card page designed with a clean look, focusing on layout, spacing and user experience.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/profile-card-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--turquoise);">
+                    <div class="mirrr"><i class="fas fa-bars fa-2x" style="color: var(--turquoise);"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">06</div>
+                    <h2>Nav Bar</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>A navigation bar with menu links, styled with hover effects and a responsive layout.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/navigation-bar-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--marigold);">
+                    <div class="mirrr"><i class="fas fa-window-maximize fa-2x"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">07</div>
+                    <h2>Iframe</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>Embeds another web page or content inside a page using the HTML iframe element.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/i-frame-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--ink);">
+                    <div class="mirrr"><i class="fas fa-table fa-2x"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">08</div>
+                    <h2>Table</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>An HTML table with rows, columns and headers, styled with CSS borders and spacing</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/table-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top">
+                    <div class="mirrr"><i class="fas fa-cube fa-2x" style="color: var(--cobalt);"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">09</div>
+                    <h2>Box Model</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>Explains the CSS box model with content, padding, border and margin shown visually.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/boxploting-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--turquoise);">
+                    <div class="mirrr"><i class="fas fa-keyboard fa-2x" style="color: var(--turquoise);"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">10</div>
+                    <h2>Login/Signup</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>Login and signup forms with input fields, buttons and styled form design.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/login-sigup-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--marigold);">
+                    <div class="mirrr"><i class="fas fa-film fa-2x"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">11</div>
+                    <h2>Animation</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>CSS animations and keyframes that add smooth movement and transitions to elements.</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/animation-main/index.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--ink);">
+                    <div class="mirrr"><i class="fas fa-tent fa-2x"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">12</div>
+                    <h2>Pushkar Fair</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>About Pushkar Fair</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/pushkar.html">View</a></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="top" style="background-color: var(--cobalt);">
+                    <div class="mirrr"><i class="fas fa-tent fa-2x"></i></div>
+                </div>
+                <div class="bottom">
+                    <div class="num">13</div>
+                    <h2>BioGraphy</h2>
+                    <div class="subject">Web Programming</div>
+                    <p>About</p>
+                    <div class="foot"><div class="tags"><span>HTML</span><span>CSS</span></div><a class="btn" href="assets/bio.html">View</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
